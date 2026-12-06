@@ -225,7 +225,7 @@ document.querySelectorAll('button.tlrow').forEach(function(r){r.addEventListener
  function go(){var a=[].find.call(document.querySelectorAll('#p-'+page+' .entry'),function(e){return (e.dataset.t||e.querySelector('h3').textContent).indexOf(key)===0});if(!a)return;document.querySelectorAll('.entry.flash').forEach(function(o){o.classList.remove('flash')});a.scrollIntoView({block:'start'});a.classList.add('flash');setTimeout(function(){a.classList.remove('flash')},1800)}
  addEventListener('hashchange',function(){setTimeout(go,60)},{once:true});location.hash=page})});
 var cells=[].slice.call(document.querySelectorAll('.mc')),inputs=cells.map(function(c){return c.querySelector('input')}),stat=document.querySelector('.mstat');
-var L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[6,4,2]],NEAR=[127,46,58,2,113,94,74,82,97];
+var L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[6,4,2]],NEAR=[29,1,47,41,37,1,23,41,29];
 function update(){var v=inputs.map(function(i){var n=Number(i.value);return i.value!==''&&Number.isInteger(n)&&n>0&&n<=100000?n:null});
  var sums=L.map(function(l){return l.every(function(i){return v[i]!==null})?l.reduce(function(t,i){return t+v[i]*v[i]},0):null});
  var tally={},best=null;sums.forEach(function(s){if(s!==null){tally[s]=(tally[s]||0)+1;if(best===null||tally[s]>tally[best])best=s}});
@@ -235,7 +235,7 @@ function update(){var v=inputs.map(function(i){var n=Number(i.value);return i.va
  cells.forEach(function(c,i){var mine=L.map(function(l,k){return l.indexOf(i)>=0?state[k]:null}).filter(function(x){return x!==null});
   var st=dup[i]||mine.indexOf('bad')>=0?'bad':mine.every(function(x){return x==='good'})?'good':'';c.className='mc '+st;c.querySelector('.sq').textContent=v[i]===null?'':'²='+v[i]*v[i]});
  var full=v.every(function(x){return x!==null}),repeat=dup.indexOf(true)>=0;
- stat.textContent=repeat?'The nine numbers must all be different.':!full?'Fill all nine boxes with whole numbers from 1 to 100,000.':hits===8?'All 8 lines match. That would solve the problem.':(hits?hits:0)+' of 8 lines share the same sum.'}
+ stat.textContent=repeat?(full&&hits?hits+' of 8 lines share the same sum, but ':'')+(full&&hits?'t':'T')+'he nine numbers must all be different.':!full?'Fill all nine boxes with whole numbers from 1 to 100,000.':hits===8?'All 8 lines match. That would solve the problem.':(hits?hits:0)+' of 8 lines share the same sum.'}
 inputs.forEach(function(i){i.addEventListener('input',update)});
 function fill(a){inputs.forEach(function(i,k){i.value=a?a[k]:''});update()}
 document.querySelectorAll('[data-m]').forEach(function(b){b.addEventListener('click',function(){fill(b.dataset.m==='near'?NEAR:null)})});fill(NEAR);
