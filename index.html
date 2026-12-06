@@ -225,7 +225,7 @@ document.querySelectorAll('button.tlrow').forEach(function(r){r.addEventListener
  function go(){var a=[].find.call(document.querySelectorAll('#p-'+page+' .entry'),function(e){return (e.dataset.t||e.querySelector('h3').textContent).indexOf(key)===0});if(!a)return;document.querySelectorAll('.entry.flash').forEach(function(o){o.classList.remove('flash')});a.scrollIntoView({block:'start'});a.classList.add('flash');setTimeout(function(){a.classList.remove('flash')},1800)}
  addEventListener('hashchange',function(){setTimeout(go,60)},{once:true});location.hash=page})});
 var cells=[].slice.call(document.querySelectorAll('.mc')),inputs=cells.map(function(c){return c.querySelector('input')}),stat=document.querySelector('.mstat');
-var L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[6,4,2]],NEAR=[29,1,47,41,37,1,23,41,29];
+var L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[6,4,2]],NEAR=[127,46,58,2,113,94,74,82,97];
 function update(){var v=inputs.map(function(i){var n=Number(i.value);return i.value!==''&&Number.isInteger(n)&&n>0&&n<=100000?n:null});
  var sums=L.map(function(l){return l.every(function(i){return v[i]!==null})?l.reduce(function(t,i){return t+v[i]*v[i]},0):null});
  var tally={},best=null;sums.forEach(function(s){if(s!==null){tally[s]=(tally[s]||0)+1;if(best===null||tally[s]>tally[best])best=s}});
