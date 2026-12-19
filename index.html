@@ -249,10 +249,10 @@ function update(){var v=inputs.map(function(i){var n=Number(i.value);return i.va
 inputs.forEach(function(i){i.addEventListener('input',update)});
 function fill(a){inputs.forEach(function(i,k){i.value=a?a[k]:''});update()}
 document.querySelectorAll('[data-m]').forEach(function(b){b.addEventListener('click',function(){fill(b.dataset.m==='near'?NEAR:null)})});fill(NEAR);
-})()</script>
-
-(function(){try{var tl=document.querySelector('.tl');if(!tl)return;var A=+tl.dataset.a,B=+tl.dataset.b,d=new Date(),now=d.getFullYear()+(d.getMonth()+(d.getDate()-1)/new Date(d.getFullYear(),d.getMonth()+1,0).getDate())/12;now=Math.min(now,B);
+})()
+;(function(){try{var tl=document.querySelector('.tl');if(!tl)return;var A=+tl.dataset.a,B=+tl.dataset.b,d=new Date(),now=d.getFullYear()+(d.getMonth()+(d.getDate()-1)/new Date(d.getFullYear(),d.getMonth()+1,0).getDate())/12;now=Math.min(now,B);
 tl.querySelectorAll('.tlrow[data-open]').forEach(function(r){var f=+r.dataset.open,i=r.querySelector('i');i.style.width=Math.max((now-f)/(B-A)*100,1.6)+'%'})}catch(e){}})();
+</script>
 
 </body>
 </html>
